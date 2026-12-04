@@ -1,0 +1,20 @@
+{
+  "name": "founder-agents",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Four AI agents that turn one business idea into a launch plan — SLAY HACKS 2026 demo",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^4.3.4",
+    "vite": "^5.4.11"
+  }
+}
