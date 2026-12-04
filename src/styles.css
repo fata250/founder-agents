@@ -167,13 +167,14 @@ a {
   margin: 0 auto;
   padding: 40px 24px 8px;
   text-align: center;
+  overflow-x: clip;
 }
 
 .hero-glow {
   position: absolute;
   top: -140px;
   left: 50%;
-  width: 620px;
+  width: min(620px, 100vw);
   height: 420px;
   transform: translateX(-50%);
   background: radial-gradient(closest-side, rgba(124, 140, 255, 0.16), transparent);
@@ -513,12 +514,14 @@ a {
 
 .pipeline {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 28px;
 }
 
 .agent-card {
   position: relative;
   z-index: 1;
+  min-width: 0;
   padding: 24px;
   border-radius: var(--radius);
   border: 1px solid var(--line);
@@ -692,6 +695,7 @@ a {
 .agent-output {
   margin-top: 20px;
   padding-top: 20px;
+  min-width: 0;
   border-top: 1px solid var(--line-soft);
   animation: fadeUp 0.35s ease both;
 }
@@ -814,6 +818,7 @@ a {
 
 .table-wrap {
   overflow-x: auto;
+  min-width: 0;
   border: 1px solid var(--line-soft);
   border-radius: 12px;
   background: var(--card);

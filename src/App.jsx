@@ -147,7 +147,11 @@ export default function App() {
     runAll(SAMPLE_IDEA);
   }
 
-  const mode = apiKey.trim() ? 'Live AI' : 'Demo mode';
+  const live = Boolean(apiKey.trim());
+  const mode = live ? 'Live AI' : 'Demo mode';
+  const modeDetail = live
+    ? `Live AI · real OpenAI calls · ${model.trim() || DEFAULT_MODEL}`
+    : 'Demo mode · simulated output';
 
   return (
     <div className="app">
@@ -159,7 +163,7 @@ export default function App() {
           </span>
         </a>
         <div className="header-right">
-          <span className="mode-chip small">{mode}</span>
+          <span className="mode-chip small" title={live ? 'Live AI: each agent makes a real OpenAI call with your key.' : 'Demo mode: output is generated locally in your browser, no key needed.'}>{mode}</span>
           <span className="hack-badge">SLAY HACKS 2026</span>
         </div>
       </header>
@@ -179,7 +183,7 @@ export default function App() {
           <div className="idea-card">
             <div className="idea-card-head">
               <label htmlFor="idea">Your business idea</label>
-              <span className="form-mode">{mode === 'Live AI' ? `Live · ${model.trim() || DEFAULT_MODEL}` : 'No API key needed'}</span>
+              <span className="form-mode">{modeDetail}</span>
             </div>
             <textarea
               id="idea"
@@ -227,12 +231,13 @@ export default function App() {
             </div>
 
             <p className="form-note">
-              Demo mode runs entirely in your browser and generates realistic, idea-specific output — no key, no card,
-              no backend.
+              {live
+                ? `Live AI is on: each agent makes a real OpenAI call with your key (${model.trim() || DEFAULT_MODEL}). Remove the key to go back to Demo mode.`
+                : 'Demo mode is on: the agents generate realistic, idea-specific output locally in your browser — no key, no card, no backend. Add your OpenAI key below to switch to Live AI, where each agent makes a real OpenAI call instead.'}
             </p>
 
             <details className="key-panel">
-              <summary>Use your own AI key (optional)</summary>
+              <summary>Switch to Live AI with your own OpenAI key (optional)</summary>
               <div className="key-fields">
                 <div className="field">
                   <label htmlFor="api-key">OpenAI API key</label>
@@ -284,7 +289,7 @@ export default function App() {
                 <h2>{ideaSummary?.brand}</h2>
                 <p className="results-idea">“{ideaSummary?.raw}”</p>
               </div>
-              <span className={`mode-chip${apiKey.trim() ? ' live' : ''}`}>{mode}</span>
+              <span className={`mode-chip${live ? ' live' : ''}`} title={live ? 'Live AI: each agent makes a real OpenAI call with your key.' : 'Demo mode: output is generated locally in your browser, no key needed.'}>{modeDetail}</span>
             </div>
 
             {notice && (
